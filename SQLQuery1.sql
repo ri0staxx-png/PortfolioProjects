@@ -3,14 +3,14 @@ From PortfolioProject..CovidVaccinations$
 Where continent is not null
 order by 3,4
 
---Looking at Total Cases vs Total Deaths
--- Shows likelihood of dying if you contract covid in your country 
+--Total Cases vs Total Deaths Analysis
+-- Displays likelihood of death should one contract covid in their country 
 Select Location, date, total_cases, new_cases, total_cases, (total_deaths/total_cases)*100 as DeathPercentage
 From PortfolioProject..CovidDeaths$
 --Where location like '%states%'
 order by 1,2
 
---Looking at Total Case vs Population
+--Analyzing Total Case vs Population
 -- Shows what percentage of population got Covid
 
 Select Location, date, Population, total_cases, (total_cases/population)*100 as DeathPercentage
@@ -19,7 +19,7 @@ From PortfolioProject..CovidDeaths$
 order by 1,2
 
 
---Looking at Countries with Highest Infection Rate compared to Population 
+-- Analyzing Countries with Highest Infection Rate compared to Population 
 
 Select Location, Population, MAX(total_cases) as HighestInfectionCount, Max((total_cases/population))*100 as PercentagePopulationInfected
 From PortfolioProject..CovidDeaths$
@@ -36,7 +36,7 @@ Where continent is not null
 Group by Location
 order by TotalDeathCount desc
 
--- LET'S BREAK THINGS DOWN BY CONTINENT
+-- BREAK DOWN BY CONTINENT
 
 
 Select location, MAX(cast(total_deaths as int)) as TotalDeathCount
